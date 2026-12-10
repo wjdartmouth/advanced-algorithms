@@ -4,11 +4,11 @@ Original Python and Go implementations of algorithms from the themes of [UC Berk
 
 ## Sprint 1: divide-and-conquer foundations
 
-- [ ] Binary search (Python + Go)
-- [ ] Merge sort (Python + Go)
-- [ ] Quicksort (Python + Go)
-- [ ] Inversion counting (Python + Go)
-- [ ] Karatsuba multiplication (Python + Go)
+- [x] Binary search (Python + Go)
+- [x] Merge sort (Python + Go)
+- [x] Quicksort (Python + Go)
+- [x] Inversion counting (Python + Go)
+- [x] Karatsuba multiplication (Python + Go)
 - [ ] Shared test fixtures, correctness proofs and benchmarks
 
 ## Roadmap
@@ -26,4 +26,4 @@ Each algorithm should include a clear contract, complexity analysis, original im
 
 ## Current status
 
-Initial repository scaffold. Implementation is underway; do not interpret unchecked items as completed.
+All five foundational algorithms have Python and Go implementations and associated tests. Test execution and CI verification must be checked separately; checklist completion indicates implementation, not a verified test run.
