@@ -27,3 +27,7 @@ Each algorithm should include a clear contract, complexity analysis, original im
 ## Current status
 
 All five foundational algorithms have Python and Go implementations and associated tests. Test execution and CI verification must be checked separately; checklist completion indicates implementation, not a verified test run.
+
+## Graphs — Sprint 8
+
+BFS and iterative DFS are implemented in Python and Go with shared fixtures and [correctness and complexity notes](docs/graph-traversal-proof.md). Next: strongly connected components. CI status must be verified on the corresponding PR.
