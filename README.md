@@ -31,3 +31,7 @@ All five foundational algorithms have Python and Go implementations and associat
 ## Graphs — Sprint 8
 
 BFS and iterative DFS are implemented in Python and Go with shared fixtures and [correctness and complexity notes](docs/graph-traversal-proof.md). Next: strongly connected components. CI status must be verified on the corresponding PR.
+
+## Graphs — Sprint 9A
+
+Iterative Kosaraju SCC in Python and Go, shared fixtures, deep-chain tests, Go benchmark and [proof](docs/scc-proof.md). Next: Tarjan and randomized oracle tests. Execution status is tracked separately.
