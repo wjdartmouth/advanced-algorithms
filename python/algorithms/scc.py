@@ -37,3 +37,33 @@ def kosaraju(graph):
                     stack.append(w)
         components.append(component)
     return components
+
+
+def tarjan(graph):
+    """Recursive SCC algorithm; bounded by Python's recursion limit."""
+    index, low, active, stack, result = {}, {}, set(), [], []
+
+    def visit(v):
+        index[v] = low[v] = len(index)
+        active.add(v)
+        stack.append(v)
+        for w in graph.get(v, ()):
+            if w not in index:
+                visit(w)
+                low[v] = min(low[v], low[w])
+            elif w in active:
+                low[v] = min(low[v], index[w])
+        if low[v] == index[v]:
+            part = []
+            while True:
+                w = stack.pop()
+                active.remove(w)
+                part.append(w)
+                if w == v:
+                    break
+            result.append(part)
+
+    for v in graph:
+        if v not in index:
+            visit(v)
+    return result

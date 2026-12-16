@@ -35,3 +35,7 @@ BFS and iterative DFS are implemented in Python and Go with shared fixtures and 
 ## Graphs — Sprint 9A
 
 Iterative Kosaraju SCC in Python and Go, shared fixtures, deep-chain tests, Go benchmark and [proof](docs/scc-proof.md). Next: Tarjan and randomized oracle tests. Execution status is tracked separately.
+
+## Graphs — Sprint 9B
+
+Recursive Tarjan SCC, independent seeded transitive-closure oracle tests in both languages, and Python SCC benchmark. Use iterative Kosaraju for deep graphs. Next: shortest paths. Foundational benchmark coverage remains open.
