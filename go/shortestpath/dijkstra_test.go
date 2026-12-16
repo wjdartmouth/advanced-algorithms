@@ -1,0 +1,32 @@
+package shortestpath
+
+import (
+ "encoding/json"
+ "os"
+ "reflect"
+ "testing"
+ "math"
+ "math/rand"
+)
+
+func TestFixtures(t *testing.T){
+ raw,err:=os.ReadFile("../../fixtures/dijkstra.json");if err!=nil{t.Fatal(err)}
+ var cases []struct{Graph map[int][]Edge;Start int;Dist map[int]int64}
+ if err=json.Unmarshal(raw,&cases);err!=nil{t.Fatal(err)}
+ for _,c:=range cases{got,err:=Dijkstra(c.Graph,c.Start);if err!=nil||!reflect.DeepEqual(got,c.Dist){t.Fatalf("got %v err %v want %v",got,err,c.Dist)}}
+}
+func TestInvalid(t *testing.T){
+ for _,g:=range []map[int][]Edge{{9:{{8,-1}}},{0:{{1,math.MaxInt64}},1:{{2,1}}}}{
+  if _,err:=Dijkstra(g,0);err==nil{t.Fatal("expected error")}
+ }
+}
+func TestOracle(t *testing.T){
+ rng:=rand.New(rand.NewSource(170))
+ for trial:=0;trial<100;trial++{
+  g:=map[int][]Edge{}
+  for v:=0;v<8;v++{for u:=0;u<8;u++{if rng.Intn(4)==0{g[v]=append(g[v],Edge{u,int64(rng.Intn(10))})}}}
+  want:=map[int]int64{0:0}
+  for pass:=0;pass<7;pass++{for v,edges:=range g{if d,ok:=want[v];ok{for _,e:=range edges{old,ok:=want[e.To];if !ok||d+e.Weight<old{want[e.To]=d+e.Weight}}}}}
+  got,err:=Dijkstra(g,0);if err!=nil||!reflect.DeepEqual(got,want){t.Fatalf("got %v want %v err %v",got,want,err)}
+ }
+}

@@ -39,3 +39,7 @@ Iterative Kosaraju SCC in Python and Go, shared fixtures, deep-chain tests, Go b
 ## Graphs — Sprint 9B
 
 Recursive Tarjan SCC, independent seeded transitive-closure oracle tests in both languages, and Python SCC benchmark. Use iterative Kosaraju for deep graphs. Next: shortest paths. Foundational benchmark coverage remains open.
+
+## Graphs — Sprint 10A
+
+Dijkstra shortest paths in Python and Go with shared fixtures, seeded relaxation-oracle tests and [correctness proof](docs/dijkstra-proof.md). Next: Bellman–Ford and shortest-path benchmarks. Foundational benchmark coverage remains open.
