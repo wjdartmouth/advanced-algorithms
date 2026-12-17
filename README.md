@@ -43,3 +43,7 @@ Recursive Tarjan SCC, independent seeded transitive-closure oracle tests in both
 ## Graphs — Sprint 10A
 
 Dijkstra shortest paths in Python and Go with shared fixtures, seeded relaxation-oracle tests and [correctness proof](docs/dijkstra-proof.md). Next: Bellman–Ford and shortest-path benchmarks. Foundational benchmark coverage remains open.
+
+## Graphs — Sprint 10B
+
+Bellman–Ford in Python and Go with reachable negative-cycle detection, shared fixtures, Dijkstra cross-checks and [proof](docs/bellman-ford-proof.md). Next: shortest-path and foundational benchmarks.
