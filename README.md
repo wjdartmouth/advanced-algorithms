@@ -47,3 +47,7 @@ Dijkstra shortest paths in Python and Go with shared fixtures, seeded relaxation
 ## Graphs — Sprint 10B
 
 Bellman–Ford in Python and Go with reachable negative-cycle detection, shared fixtures, Dijkstra cross-checks and [proof](docs/bellman-ford-proof.md). Next: shortest-path and foundational benchmarks.
+
+## Graphs — Sprint 10C.1
+
+Added matched sparse/dense shortest-path benchmarks in Python and Go. See [reproduction instructions](docs/shortest-path-benchmarks.md). Measurements and foundational Go benchmark audit remain pending.
