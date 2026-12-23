@@ -51,3 +51,7 @@ Bellman–Ford in Python and Go with reachable negative-cycle detection, shared 
 ## Graphs — Sprint 10C.1
 
 Added matched sparse/dense shortest-path benchmarks in Python and Go. See [reproduction instructions](docs/shortest-path-benchmarks.md). Measurements and foundational Go benchmark audit remain pending.
+
+## Sprint 10C.2 — matched foundational benchmarks
+
+All five foundational Go packages already contain individual benchmarks. Added a matched Python/Go workload suite without removing existing benchmarks. See [reproduction instructions](docs/foundational-benchmarks.md). Execution and measured results remain pending.

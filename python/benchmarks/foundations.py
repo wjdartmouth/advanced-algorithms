@@ -5,7 +5,6 @@ Run from repository root:
 
 Numbers are illustrative and depend on hardware and Python version.
 """
-import random
 import time
 from algorithms.binary_search import binary_search
 from algorithms.merge_sort import merge_sort
@@ -22,8 +21,7 @@ def measure(label, fn, iterations=10):
 
 
 def main():
-    rng = random.Random(170)
-    values = [rng.randrange(100_000) for _ in range(2_000)]
+    values = [(i * 7919 + 170) % 100_000 for i in range(2_000)]
     ordered = sorted(values)
     measure("binary search", lambda: binary_search(ordered, 50_000), 1000)
     measure("merge sort", lambda: merge_sort(values))
