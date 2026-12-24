@@ -32,3 +32,24 @@ jobs:
         run: go test ./...
       - name: Go vet
         run: go vet ./...
+  benchmarks:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'sprint-10c3-')
+    needs: [python, go]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+      - name: Collect measurements
+        run: |
+          set -o pipefail
+          bash scripts/benchmark-report.sh | tee benchmark-report.txt
+          cat benchmark-report.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-report
+          path: benchmark-report.txt
