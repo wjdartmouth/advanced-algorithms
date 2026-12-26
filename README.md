@@ -55,3 +55,7 @@ Added matched sparse/dense shortest-path benchmarks in Python and Go. See [repro
 ## Sprint 10C.2 — matched foundational benchmarks
 
 All five foundational Go packages already contain individual benchmarks. Added a matched Python/Go workload suite without removing existing benchmarks. See [reproduction instructions](docs/foundational-benchmarks.md). Execution and measured results remain pending.
+
+## Sprint 11A — minimum spanning forests
+
+Original Python and Go Kruskal implementations with union by size and path compression, deterministic regression tests and [proof](docs/kruskal-proof.md). Next: shared fixtures, independent oracle and Prim. Sprint 10C.3 benchmark collection is merged; measured report availability is tracked separately.
