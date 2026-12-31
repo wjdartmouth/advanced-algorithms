@@ -59,3 +59,7 @@ All five foundational Go packages already contain individual benchmarks. Added a
 ## Sprint 11A — minimum spanning forests
 
 Original Python and Go Kruskal implementations with union by size and path compression, deterministic regression tests and [proof](docs/kruskal-proof.md). Next: shared fixtures, independent oracle and Prim. Sprint 10C.3 benchmark collection is merged; measured report availability is tracked separately.
+
+## Sprint 11B — Prim minimum spanning forest
+
+Added lazy heap Prim in Python and Go, shared fixture tests, four-vertex cross-checks against Kruskal and [proof and complexity](docs/prim-proof.md). Next: comparative benchmarks and stronger independent forest validation. CI evidence is tracked separately.
