@@ -63,3 +63,7 @@ Original Python and Go Kruskal implementations with union by size and path compr
 ## Sprint 11B — Prim minimum spanning forest
 
 Added lazy heap Prim in Python and Go, shared fixture tests, four-vertex cross-checks against Kruskal and [proof and complexity](docs/prim-proof.md). Next: comparative benchmarks and stronger independent forest validation. CI evidence is tracked separately.
+
+## Sprint 11C — matched MST benchmarks
+
+Added deterministic sparse and dense Prim/Kruskal workloads in both languages. See [benchmark instructions](docs/mst-benchmarks.md). Measurements and additional independent structural validation remain pending.
