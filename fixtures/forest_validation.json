@@ -1,0 +1,17 @@
+[
+  {"name":"empty","n":0,"edges":[],"forest":[],"error":""},
+  {"name":"isolated and loop","n":3,"edges":[[1,1,-9]],"forest":[],"error":""},
+  {"name":"disconnected and reversed","n":6,"edges":[[0,1,-2],[1,0,-2],[1,2,3],[3,4,0],[3,3,-9]],"forest":[[1,0,-2],[2,1,3],[4,3,0]],"error":""},
+  {"name":"nonminimum but structurally valid","n":3,"edges":[[0,1,1],[1,2,2],[0,2,9]],"forest":[[0,2,9],[2,1,2]],"error":""},
+  {"name":"negative vertex count","n":-1,"edges":[],"forest":[],"error":"negative vertex count"},
+  {"name":"invalid input endpoint","n":2,"edges":[[0,2,1]],"forest":[],"error":"invalid endpoint"},
+  {"name":"invalid selected endpoint","n":2,"edges":[[0,1,1]],"forest":[[-1,1,1]],"error":"invalid endpoint"},
+  {"name":"unknown weight","n":2,"edges":[[0,1,1]],"forest":[[1,0,2]],"error":"missing from input"},
+  {"name":"foreign edge","n":3,"edges":[[0,1,1],[1,2,1]],"forest":[[0,2,1],[1,2,1]],"error":"missing from input"},
+  {"name":"overused orientation duplicate","n":2,"edges":[[0,1,1]],"forest":[[0,1,1],[1,0,1]],"error":"overused"},
+  {"name":"parallel cycle","n":2,"edges":[[0,1,1],[1,0,1]],"forest":[[0,1,1],[1,0,1]],"error":"cycle"},
+  {"name":"loop cycle","n":1,"edges":[[0,0,0]],"forest":[[0,0,0]],"error":"self-loop"},
+  {"name":"triangle cycle","n":3,"edges":[[0,1,1],[1,2,1],[0,2,1]],"forest":[[0,1,1],[1,2,1],[0,2,1]],"error":"cycle"},
+  {"name":"missing component edge","n":4,"edges":[[0,1,1],[2,3,1]],"forest":[[0,1,1]],"error":"does not span"},
+  {"name":"right count and weight but cycle isolates vertex","n":4,"edges":[[0,1,1],[1,2,1],[0,2,1],[2,3,1]],"forest":[[0,1,1],[1,2,1],[0,2,1]],"error":"does not span"}
+]
