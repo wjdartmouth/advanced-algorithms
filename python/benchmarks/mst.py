@@ -2,6 +2,7 @@
 from timeit import repeat
 from algorithms.kruskal import kruskal
 from algorithms.prim import prim
+from algorithms.forest_validation import validate_forest
 
 
 def graph(n, dense):
@@ -14,6 +15,8 @@ def main():
         for dense in (False, True):
             edges = graph(n, dense)
             a, b = kruskal(n, edges), prim(n, edges)
+            validate_forest(n, edges, a)
+            validate_forest(n, edges, b)
             if len(a) != n - 1 or len(b) != n - 1 or sum(e[2] for e in a) != sum(e[2] for e in b):
                 raise RuntimeError("forest mismatch")
             for fn in (kruskal, prim):
