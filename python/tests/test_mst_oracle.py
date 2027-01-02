@@ -1,6 +1,8 @@
 import itertools
 import unittest
 from algorithms.kruskal import kruskal
+from algorithms.prim import prim
+from algorithms.forest_validation import validate_forest
 
 
 def components(n, edges):
@@ -25,8 +27,11 @@ class TestMSTOracle(unittest.TestCase):
             best = min(sum(e[2] for e in subset)
                        for subset in itertools.combinations(edges, count)
                        if components(4, subset) == target)
-            result = kruskal(4, edges)
-            self.assertEqual(len(result), count, mask)
-            self.assertEqual(components(4, result), target, mask)
-            self.assertEqual(sum(e[2] for e in result), best, mask)
-            self.assertTrue(all(e in edges for e in result), mask)
+            for algorithm in (kruskal, prim):
+                with self.subTest(mask=mask, algorithm=algorithm.__name__):
+                    result = algorithm(4, edges)
+                    validate_forest(4, edges, result)
+                    self.assertEqual(len(result), count, mask)
+                    self.assertEqual(components(4, result), target, mask)
+                    self.assertEqual(sum(e[2] for e in result), best, mask)
+                    self.assertTrue(all(e in edges for e in result), mask)
