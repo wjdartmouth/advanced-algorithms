@@ -18,3 +18,7 @@ echo "## Go foundations (ns/op, allocations)"
 (cd go && go test ./foundations -run '^$' -bench '^BenchmarkMatchedFoundations$' -benchmem -count=3)
 echo "## Go shortest paths (ns/op, allocations)"
 (cd go && go test ./shortestpath -run '^$' -bench '^BenchmarkShortestPaths$' -benchmem -count=3)
+echo "## Python MST (best ms/call)"
+python python/benchmarks/mst.py
+echo "## Go MST (ns/op, allocations)"
+(cd go && go test ./mst -run '^$' -bench '^BenchmarkMatchedMST$' -benchmem -count=3)

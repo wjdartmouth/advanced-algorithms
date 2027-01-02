@@ -33,7 +33,7 @@ jobs:
       - name: Go vet
         run: go vet ./...
   benchmarks:
-    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'sprint-10c3-')
+    if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'sprint-10c3-') || startsWith(github.head_ref, 'sprint-11c1-'))
     needs: [python, go]
     runs-on: ubuntu-latest
     steps:
