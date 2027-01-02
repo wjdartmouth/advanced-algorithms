@@ -66,4 +66,14 @@ Added lazy heap Prim in Python and Go, shared fixture tests, four-vertex cross-c
 
 ## Sprint 11C — matched MST benchmarks
 
-Added deterministic sparse and dense Prim/Kruskal workloads in both languages. See [benchmark instructions](docs/mst-benchmarks.md). Measurements and additional independent structural validation remain pending.
+Added deterministic sparse and dense Prim/Kruskal workloads in both languages. See [benchmark instructions](docs/mst-benchmarks.md). CI benchmark evidence was collected in Sprint 11C.1 and reviewed in Sprint 11C.2.
+
+
+## Sprint 11C.2 — independent structural validation
+
+Added linear-time (expected) [spanning-forest validators](docs/mst-validation.md)
+in Python and Go, shared adversarial fixtures, iterative deep-chain tests,
+and independent exhaustive minimum-weight oracle checks for both Prim and
+Kruskal. Matched benchmark prechecks now reject malformed forests outside
+timed loops. See [measured CI benchmark results](docs/mst-benchmarks.md).
+Next: Sprint 12A — interval scheduling and greedy exchange arguments.
