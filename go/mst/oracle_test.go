@@ -25,10 +25,13 @@ func TestAllFourVertexGraphs(t *testing.T) {
    for i,e:=range edges {if sub&(1<<i)!=0 {candidate=append(candidate,e);weight+=e.Weight}}
    if len(candidate)==count && oracleClosure(candidate)==target && weight<best {best=weight}
   }
-  got,err:=Kruskal(4,edges)
-  if err!=nil {t.Fatal(err)}
-  var weight int64
-  for _,e:=range got {weight+=e.Weight;found:=false;for _,original:=range edges {if e==original {found=true}};if !found {t.Fatalf("mask %d: foreign edge",mask)}}
-  if len(got)!=count || oracleClosure(got)!=target || weight!=best {t.Fatalf("mask %d: invalid forest %v, weight %d want %d",mask,got,weight,best)}
+  for _,algorithm:=range []struct{name string; run func(int,[]Edge)([]Edge,error)}{{"Kruskal",Kruskal},{"Prim",Prim}} {
+   got,err:=algorithm.run(4,edges)
+   if err!=nil {t.Fatal(err)}
+   if err:=ValidateForest(4,edges,got);err!=nil {t.Fatalf("%s mask %d: %v",algorithm.name,mask,err)}
+   var weight int64
+   for _,e:=range got {weight+=e.Weight;found:=false;for _,original:=range edges {if e==original {found=true}};if !found {t.Fatalf("%s mask %d: foreign edge",algorithm.name,mask)}}
+   if len(got)!=count || oracleClosure(got)!=target || weight!=best {t.Fatalf("%s mask %d: invalid forest %v, weight %d want %d",algorithm.name,mask,got,weight,best)}
+  }
  }
 }
