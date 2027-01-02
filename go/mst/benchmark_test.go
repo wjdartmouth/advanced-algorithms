@@ -28,6 +28,8 @@ func BenchmarkMatchedMST(b *testing.B) {
    a,errA:=Kruskal(n,edges)
    p,errP:=Prim(n,edges)
    if errA!=nil || errP!=nil || len(a)!=n-1 || len(p)!=n-1 || benchmarkMSTWeight(a)!=benchmarkMSTWeight(p) {b.Fatal("forest mismatch")}
+   if err:=ValidateForest(n,edges,a);err!=nil {b.Fatalf("Kruskal: %v",err)}
+   if err:=ValidateForest(n,edges,p);err!=nil {b.Fatalf("Prim: %v",err)}
    for _,c:=range []struct{name string; run func(int,[]Edge)([]Edge,error)}{{"Kruskal",Kruskal},{"Prim",Prim}} {
     b.Run(fmt.Sprintf("%s/V=%d/E=%d",c.name,n,len(edges)),func(b *testing.B){
      b.ReportAllocs()
